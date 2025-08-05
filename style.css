@@ -1,0 +1,2051 @@
+/* ===== CSS Variables - نظام الألوان العصري ===== */
+:root {
+    /* الألوان الأساسية المطلوبة */
+    --primary-color: #1E88E5;               /* اللون الأساسي – أزرق تكنولوجي مريح */
+    --background-color: #F5F7FA;            /* لون الخلفية – رمادي فاتح جداً */
+    --text-color: #2E2E2E;                  /* لون النص الأساسي – رمادي داكن */
+    --running-process-color: #43A047;       /* لون العملية الجارية – أخضر */
+    --waiting-process-color: #FFEB3B;       /* لون العمليات المنتظرة – أصفر */
+    --error-color: #EF5350;                 /* لون الأخطاء – أحمر ناعم */
+    --highlight-color: #AB47BC;             /* لون التمييز – بنفسجي جذاب */
+    
+    /* ألوان مساعدة */
+    --white: #ffffff;
+    --light-gray: #E8EAF0;
+    --medium-gray: #9E9E9E;
+    --dark-gray: #424242;
+    --success-color: var(--running-process-color);
+    --warning-color: var(--waiting-process-color);
+    --info-color: var(--primary-color);
+    
+    /* تدرجات لونية */
+    --gradient-primary: linear-gradient(135deg, var(--primary-color) 0%, var(--highlight-color) 100%);
+    --gradient-background: linear-gradient(135deg, var(--background-color) 0%, #E3F2FD 100%);
+    --gradient-success: linear-gradient(135deg, var(--running-process-color) 0%, #2E7D32 100%);
+    --gradient-warning: linear-gradient(135deg, var(--waiting-process-color) 0%, #F57F17 100%);
+    --gradient-error: linear-gradient(135deg, var(--error-color) 0%, #C62828 100%);
+    
+    /* ظلال */
+    --shadow-sm: 0 2px 4px rgba(30, 136, 229, 0.1);
+    --shadow-md: 0 4px 8px rgba(30, 136, 229, 0.15);
+    --shadow-lg: 0 8px 16px rgba(30, 136, 229, 0.2);
+    --shadow-xl: 0 12px 24px rgba(30, 136, 229, 0.25);
+    --shadow-2xl: 0 16px 32px rgba(30, 136, 229, 0.3);
+    
+    /* انتقالات */
+    --transition-fast: 0.2s ease-in-out;
+    --transition-normal: 0.3s ease-in-out;
+    --transition-slow: 0.5s ease-in-out;
+    
+    /* نصف أقطار الحدود */
+    --radius-sm: 6px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --radius-xl: 16px;
+    --radius-2xl: 20px;
+    
+    /* المسافات */
+    --spacing-xs: 4px;
+    --spacing-sm: 8px;
+    --spacing-md: 16px;
+    --spacing-lg: 24px;
+    --spacing-xl: 32px;
+    --spacing-2xl: 48px;
+    
+    /* الخطوط */
+    --font-family: 'Cairo', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    --font-size-xs: 12px;
+    --font-size-sm: 14px;
+    --font-size-base: 16px;
+    --font-size-lg: 18px;
+    --font-size-xl: 20px;
+    --font-size-2xl: 24px;
+    --font-size-3xl: 30px;
+    --font-size-4xl: 36px;
+    --font-size-5xl: 48px;
+}
+
+/* ===== الوضع الليلي ===== */
+[data-theme="dark"] {
+    --background-color: #1A1A1A;
+    --text-color: #E0E0E0;
+    --white: #2D2D2D;
+    --light-gray: #3A3A3A;
+    --medium-gray: #757575;
+    --dark-gray: #BDBDBD;
+}
+
+/* ===== إعادة تعيين الأساسيات ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+}
+
+body {
+    font-family: var(--font-family);
+    background: var(--gradient-background);
+    color: var(--text-color);
+    line-height: 1.6;
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+/* ===== شاشة التحميل ===== */
+.loading-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--gradient-primary);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    transition: opacity var(--transition-slow), visibility var(--transition-slow);
+}
+
+.loading-screen.hidden {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.loading-content {
+    text-align: center;
+    color: var(--white);
+}
+
+.cpu-icon {
+    font-size: var(--font-size-5xl);
+    margin-bottom: var(--spacing-lg);
+    animation: pulse 2s infinite;
+}
+
+.loading-text {
+    font-size: var(--font-size-xl);
+    font-weight: 600;
+    margin-bottom: var(--spacing-xl);
+}
+
+.loading-bar {
+    width: 200px;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+}
+
+.loading-progress {
+    height: 100%;
+    background: var(--white);
+    border-radius: var(--radius-sm);
+    animation: loading 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+@keyframes loading {
+    0% { width: 0%; }
+    50% { width: 70%; }
+    100% { width: 100%; }
+}
+
+/* ===== شريط التنقل ===== */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--light-gray);
+    z-index: 1000;
+    padding: var(--spacing-md) 0;
+    transition: all var(--transition-normal);
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 var(--spacing-lg);
+}
+
+.nav-brand {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    font-size: var(--font-size-xl);
+    font-weight: 700;
+    color: var(--primary-color);
+}
+
+.nav-brand i {
+    font-size: var(--font-size-2xl);
+}
+
+.nav-menu {
+    display: flex;
+    gap: var(--spacing-lg);
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    padding: var(--spacing-sm) var(--spacing-md);
+    text-decoration: none;
+    color: var(--text-color);
+    font-weight: 500;
+    border-radius: var(--radius-md);
+    transition: all var(--transition-normal);
+    position: relative;
+}
+
+.nav-link:hover {
+    background: var(--primary-color);
+    color: var(--white);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.nav-link.active {
+    background: var(--primary-color);
+    color: var(--white);
+    box-shadow: var(--shadow-md);
+}
+
+.theme-toggle {
+    padding: var(--spacing-sm);
+    background: var(--light-gray);
+    border: none;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    color: var(--text-color);
+    transition: all var(--transition-normal);
+}
+
+.theme-toggle:hover {
+    background: var(--primary-color);
+    color: var(--white);
+    transform: scale(1.1);
+}
+
+/* ===== الأقسام العامة ===== */
+.section {
+    display: none;
+    min-height: 100vh;
+    padding-top: 80px;
+}
+
+.section.active {
+    display: block;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 var(--spacing-lg);
+}
+
+/* ===== القسم الرئيسي ===== */
+.hero {
+    position: relative;
+    min-height: 90vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    overflow: hidden;
+}
+
+.hero-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--gradient-primary);
+    opacity: 0.1;
+}
+
+.floating-elements {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+}
+
+.floating-element {
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    background: var(--primary-color);
+    border-radius: 50%;
+    opacity: 0.1;
+    animation: float 6s ease-in-out infinite;
+}
+
+.floating-element:nth-child(1) {
+    top: 20%;
+    left: 10%;
+    animation-delay: 0s;
+}
+
+.floating-element:nth-child(2) {
+    top: 60%;
+    left: 80%;
+    animation-delay: 1s;
+}
+
+.floating-element:nth-child(3) {
+    top: 30%;
+    left: 70%;
+    animation-delay: 2s;
+}
+
+.floating-element:nth-child(4) {
+    top: 80%;
+    left: 20%;
+    animation-delay: 3s;
+}
+
+.floating-element:nth-child(5) {
+    top: 10%;
+    left: 50%;
+    animation-delay: 4s;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-20px) rotate(180deg); }
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 800px;
+}
+
+.hero-title {
+    font-size: var(--font-size-5xl);
+    font-weight: 700;
+    margin-bottom: var(--spacing-lg);
+    line-height: 1.2;
+}
+
+.gradient-text {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.highlight {
+    color: var(--highlight-color);
+    position: relative;
+}
+
+.highlight::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--highlight-color);
+    border-radius: var(--radius-sm);
+}
+
+.hero-subtitle {
+    font-size: var(--font-size-xl);
+    color: var(--medium-gray);
+    margin-bottom: var(--spacing-2xl);
+    line-height: 1.6;
+}
+
+.hero-features {
+    display: flex;
+    justify-content: center;
+    gap: var(--spacing-xl);
+    margin-bottom: var(--spacing-2xl);
+    flex-wrap: wrap;
+}
+
+.feature-item {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-md) var(--spacing-lg);
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    color: var(--text-color);
+    font-weight: 500;
+    transition: all var(--transition-normal);
+}
+
+.feature-item:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+    background: var(--primary-color);
+    color: var(--white);
+}
+
+.feature-item i {
+    font-size: var(--font-size-lg);
+    color: var(--primary-color);
+    transition: color var(--transition-normal);
+}
+
+.feature-item:hover i {
+    color: var(--white);
+}
+
+/* ===== الأزرار ===== */
+.cta-button, .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-md) var(--spacing-xl);
+    background: var(--gradient-primary);
+    color: var(--white);
+    text-decoration: none;
+    border: none;
+    border-radius: var(--radius-lg);
+    font-size: var(--font-size-base);
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--transition-normal);
+    box-shadow: var(--shadow-md);
+    position: relative;
+    overflow: hidden;
+}
+
+.cta-button:hover, .btn:hover {
+    transform: scale(1.05) translateY(-2px);
+    box-shadow: var(--shadow-xl);
+}
+
+.cta-button:active, .btn:active {
+    transform: scale(0.98);
+}
+
+.btn-primary {
+    background: var(--gradient-primary);
+}
+
+.btn-success {
+    background: var(--gradient-success);
+}
+
+.btn-secondary {
+    background: var(--medium-gray);
+    color: var(--white);
+}
+
+.btn-secondary:hover {
+    background: var(--dark-gray);
+}
+
+.btn-info {
+    background: var(--info-color);
+}
+
+.btn-outline {
+    background: transparent;
+    color: var(--primary-color);
+    border: 2px solid var(--primary-color);
+}
+
+.btn-outline:hover {
+    background: var(--primary-color);
+    color: var(--white);
+}
+
+/* ===== بطاقات الخوارزميات ===== */
+.algorithms-overview {
+    padding: var(--spacing-2xl) 0;
+    background: var(--white);
+}
+
+.section-title {
+    text-align: center;
+    font-size: var(--font-size-4xl);
+    font-weight: 700;
+    color: var(--text-color);
+    margin-bottom: var(--spacing-2xl);
+    position: relative;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 4px;
+    background: var(--gradient-primary);
+    border-radius: var(--radius-sm);
+}
+
+.algorithms-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: var(--spacing-xl);
+    margin-top: var(--spacing-2xl);
+}
+
+.algorithm-card {
+    background: var(--white);
+    padding: var(--spacing-xl);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-md);
+    text-align: center;
+    transition: all var(--transition-normal);
+    cursor: pointer;
+    border: 2px solid transparent;
+    position: relative;
+    overflow: hidden;
+}
+
+.algorithm-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: var(--gradient-primary);
+    opacity: 0.05;
+    transition: left var(--transition-slow);
+}
+
+.algorithm-card:hover::before {
+    left: 0;
+}
+
+.algorithm-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-xl);
+    border-color: var(--primary-color);
+}
+
+.algorithm-card.selected {
+    border: 2px solid var(--highlight-color);
+    box-shadow: 0 0 12px rgba(171, 71, 188, 0.4);
+    transform: translateY(-4px);
+}
+
+.algorithm-icon {
+    width: 80px;
+    height: 80px;
+    background: var(--gradient-primary);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto var(--spacing-lg);
+    color: var(--white);
+    font-size: var(--font-size-2xl);
+    transition: all var(--transition-normal);
+}
+
+.algorithm-card:hover .algorithm-icon {
+    transform: scale(1.1) rotate(5deg);
+}
+
+.algorithm-card h3 {
+    font-size: var(--font-size-xl);
+    font-weight: 700;
+    color: var(--text-color);
+    margin-bottom: var(--spacing-sm);
+}
+
+.algorithm-card p {
+    color: var(--medium-gray);
+    margin-bottom: var(--spacing-lg);
+    font-size: var(--font-size-sm);
+}
+
+.algorithm-details {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--spacing-sm);
+}
+
+.complexity, .type {
+    padding: var(--spacing-xs) var(--spacing-sm);
+    border-radius: var(--radius-sm);
+    font-size: var(--font-size-xs);
+    font-weight: 600;
+}
+
+.complexity {
+    background: var(--info-color);
+    color: var(--white);
+}
+
+.type {
+    background: var(--light-gray);
+    color: var(--text-color);
+}
+
+/* ===== قسم المحاكي ===== */
+.simulator-header {
+    text-align: center;
+    margin-bottom: var(--spacing-2xl);
+}
+
+.section-subtitle {
+    font-size: var(--font-size-lg);
+    color: var(--medium-gray);
+    margin-top: var(--spacing-md);
+}
+
+.config-panel {
+    margin-bottom: var(--spacing-2xl);
+}
+
+.config-card {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(8px);
+    border-radius: var(--radius-xl);
+    padding: var(--spacing-xl);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.config-card h3 {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    font-size: var(--font-size-xl);
+    font-weight: 700;
+    color: var(--text-color);
+    margin-bottom: var(--spacing-lg);
+}
+
+.form-group {
+    margin-bottom: var(--spacing-lg);
+}
+
+.form-group label {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    font-weight: 600;
+    color: var(--text-color);
+    margin-bottom: var(--spacing-sm);
+    font-size: var(--font-size-sm);
+}
+
+.form-group select,
+.form-group input {
+    width: 100%;
+    padding: var(--spacing-md);
+    border: 2px solid var(--light-gray);
+    border-radius: var(--radius-md);
+    font-size: var(--font-size-base);
+    background: var(--white);
+    color: var(--text-color);
+    transition: all var(--transition-normal);
+}
+
+.form-group select:focus,
+.form-group input:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(30, 136, 229, 0.1);
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--spacing-lg);
+}
+
+/* ===== معلومات الخوارزمية ===== */
+.algorithm-info {
+    background: var(--gradient-primary);
+    color: var(--white);
+    padding: var(--spacing-lg);
+    border-radius: var(--radius-lg);
+    margin: var(--spacing-lg) 0;
+}
+
+.info-header {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    margin-bottom: var(--spacing-md);
+}
+
+.info-header h4 {
+    font-size: var(--font-size-lg);
+    font-weight: 700;
+}
+
+.algorithm-properties {
+    display: flex;
+    gap: var(--spacing-sm);
+    margin-top: var(--spacing-md);
+}
+
+.property-tag {
+    padding: var(--spacing-xs) var(--spacing-sm);
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: var(--radius-sm);
+    font-size: var(--font-size-xs);
+    font-weight: 600;
+}
+
+/* ===== خانات الاختيار ===== */
+.checkbox-group {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    margin: var(--spacing-lg) 0;
+}
+
+.checkbox-group input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    accent-color: var(--primary-color);
+}
+
+.checkbox-group label {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    font-weight: 500;
+    cursor: pointer;
+}
+
+/* ===== أزرار الإجراءات ===== */
+.action-buttons {
+    display: flex;
+    gap: var(--spacing-md);
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: var(--spacing-xl);
+}
+
+/* ===== رسائل الخطأ ===== */
+.error-message {
+    background: var(--gradient-error);
+    color: var(--white);
+    padding: var(--spacing-md);
+    border-radius: var(--radius-md);
+    margin-bottom: var(--spacing-lg);
+    display: none;
+    font-weight: 500;
+    box-shadow: var(--shadow-md);
+}
+
+.error-message.show {
+    display: block;
+    animation: slideDown 0.3s ease-out;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===== جداول العمليات ===== */
+.processes-input {
+    margin-bottom: var(--spacing-2xl);
+}
+
+.table-container {
+    overflow-x: auto;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    background: var(--white);
+}
+
+.process-table, .results-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--font-size-sm);
+}
+
+.process-table th, .results-table th {
+    background: var(--primary-color);
+    color: var(--white);
+    padding: var(--spacing-md);
+    text-align: center;
+    font-weight: 600;
+    border-bottom: 2px solid var(--primary-color);
+}
+
+.process-table td, .results-table td {
+    padding: var(--spacing-md);
+    text-align: center;
+    border-bottom: 1px solid var(--light-gray);
+    background: var(--white);
+    transition: background-color var(--transition-fast);
+}
+
+.process-table tr:hover td, .results-table tr:hover td {
+    background: var(--background-color);
+}
+
+.process-table input {
+    width: 100%;
+    padding: var(--spacing-xs);
+    border: 1px solid var(--light-gray);
+    border-radius: var(--radius-sm);
+    text-align: center;
+    font-size: var(--font-size-sm);
+}
+
+.process-table input:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 2px rgba(30, 136, 229, 0.1);
+}
+
+/* ===== قسم النتائج ===== */
+.results {
+    margin-top: var(--spacing-2xl);
+}
+
+.results-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--spacing-xl);
+    flex-wrap: wrap;
+    gap: var(--spacing-md);
+}
+
+.results-header h3 {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    font-size: var(--font-size-2xl);
+    font-weight: 700;
+    color: var(--text-color);
+}
+
+.results-actions {
+    display: flex;
+    gap: var(--spacing-sm);
+}
+
+/* ===== خطوات التنفيذ ===== */
+.steps-container {
+    background: var(--white);
+    padding: var(--spacing-xl);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-md);
+    margin-bottom: var(--spacing-xl);
+}
+
+.steps-container h4 {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    font-size: var(--font-size-xl);
+    font-weight: 700;
+    color: var(--text-color);
+    margin-bottom: var(--spacing-lg);
+}
+
+.step-item {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--spacing-md);
+    padding: var(--spacing-md);
+    margin-bottom: var(--spacing-sm);
+    background: var(--background-color);
+    border-radius: var(--radius-md);
+    border-left: 4px solid var(--primary-color);
+    transition: all var(--transition-normal);
+}
+
+.step-item:hover {
+    transform: translateX(4px);
+    box-shadow: var(--shadow-sm);
+}
+
+.step-number {
+    background: var(--primary-color);
+    color: var(--white);
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: var(--font-size-sm);
+    flex-shrink: 0;
+}
+
+.step-content {
+    flex: 1;
+}
+
+.step-title {
+    font-weight: 600;
+    color: var(--text-color);
+    margin-bottom: var(--spacing-xs);
+}
+
+.step-description {
+    color: var(--medium-gray);
+    font-size: var(--font-size-sm);
+    line-height: 1.5;
+}
+
+/* ===== مخطط جانت ===== */
+.gantt-section {
+    background: var(--white);
+    padding: var(--spacing-xl);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-md);
+    margin-bottom: var(--spacing-xl);
+}
+
+.gantt-section h4 {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    font-size: var(--font-size-xl);
+    font-weight: 700;
+    color: var(--text-color);
+    margin-bottom: var(--spacing-lg);
+}
+
+.gantt-controls {
+    display: flex;
+    gap: var(--spacing-sm);
+    margin-bottom: var(--spacing-lg);
+    flex-wrap: wrap;
+}
+
+.gantt-control-btn {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    padding: var(--spacing-sm) var(--spacing-md);
+    background: var(--light-gray);
+    border: none;
+    border-radius: var(--radius-md);
+    color: var(--text-color);
+    font-size: var(--font-size-sm);
+    cursor: pointer;
+    transition: all var(--transition-normal);
+}
+
+.gantt-control-btn:hover {
+    background: var(--primary-color);
+    color: var(--white);
+    transform: translateY(-2px);
+}
+
+.gantt-chart {
+    position: relative;
+    overflow-x: auto;
+    border: 2px solid var(--light-gray);
+    border-radius: var(--radius-lg);
+    background: var(--background-color);
+}
+
+.gantt-container {
+    min-height: 300px;
+    position: relative;
+    padding: var(--spacing-lg);
+}
+
+.gantt-timeline {
+    display: flex;
+    border-bottom: 2px solid var(--primary-color);
+    margin-bottom: var(--spacing-md);
+    padding-bottom: var(--spacing-sm);
+    background: var(--white);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.gantt-time-unit {
+    min-width: 50px;
+    text-align: center;
+    font-weight: 600;
+    color: var(--primary-color);
+    font-size: var(--font-size-sm);
+    border-right: 1px solid var(--light-gray);
+    padding: var(--spacing-xs);
+    background: var(--white);
+}
+
+.gantt-process {
+    display: flex;
+    align-items: center;
+    margin-bottom: var(--spacing-sm);
+    min-height: 50px;
+}
+
+.gantt-process-label {
+    width: 100px;
+    font-weight: 600;
+    color: var(--text-color);
+    font-size: var(--font-size-sm);
+    text-align: center;
+    background: var(--white);
+    border-radius: var(--radius-sm);
+    padding: var(--spacing-sm);
+    margin-left: var(--spacing-sm);
+    box-shadow: var(--shadow-sm);
+    border: 2px solid var(--primary-color);
+}
+
+.gantt-process-bar {
+    height: 40px;
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--white);
+    font-weight: 600;
+    font-size: var(--font-size-sm);
+    box-shadow: var(--shadow-sm);
+    transition: all var(--transition-normal);
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+.gantt-process-bar::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+    transition: left 0.5s;
+}
+
+.gantt-process-bar:hover::before {
+    left: 100%;
+}
+
+.gantt-process-bar:hover {
+    transform: scale(1.05);
+    z-index: 10;
+    box-shadow: var(--shadow-lg);
+}
+
+.gantt-tooltip {
+    position: absolute;
+    background: var(--dark-gray);
+    color: var(--white);
+    padding: var(--spacing-sm);
+    border-radius: var(--radius-sm);
+    font-size: var(--font-size-xs);
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0;
+    transition: opacity var(--transition-fast);
+    box-shadow: var(--shadow-lg);
+}
+
+.gantt-tooltip.show {
+    opacity: 1;
+}
+
+/* ===== ألوان العمليات في جانت ===== */
+.process-p1 { background: var(--running-process-color); }
+.process-p2 { background: var(--primary-color); }
+.process-p3 { background: var(--highlight-color); }
+.process-p4 { background: var(--warning-color); color: var(--text-color); }
+.process-p5 { background: var(--error-color); }
+.process-p6 { background: #FF9800; }
+.process-p7 { background: #9C27B0; }
+.process-p8 { background: #607D8B; }
+.process-p9 { background: #795548; }
+.process-p10 { background: #E91E63; }
+
+/* ===== أرقام الوقت تحت الجانت ===== */
+.gantt-time-labels {
+    display: flex;
+    margin-top: var(--spacing-sm);
+    padding-top: var(--spacing-sm);
+    border-top: 1px solid var(--light-gray);
+    background: var(--white);
+}
+
+.gantt-time-label {
+    min-width: 50px;
+    text-align: center;
+    font-size: var(--font-size-xs);
+    color: var(--medium-gray);
+    font-weight: 500;
+}
+
+/* ===== جدول النتائج ===== */
+.results-table-section {
+    background: var(--white);
+    padding: var(--spacing-xl);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-md);
+    margin-bottom: var(--spacing-xl);
+}
+
+.results-table-section h4 {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    font-size: var(--font-size-xl);
+    font-weight: 700;
+    color: var(--text-color);
+    margin-bottom: var(--spacing-lg);
+}
+
+/* ===== الإحصائيات ===== */
+.statistics {
+    background: var(--white);
+    padding: var(--spacing-xl);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-md);
+    margin-bottom: var(--spacing-xl);
+}
+
+.statistics h4 {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    font-size: var(--font-size-xl);
+    font-weight: 700;
+    color: var(--text-color);
+    margin-bottom: var(--spacing-lg);
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: var(--spacing-lg);
+}
+
+.stat-card {
+    background: var(--gradient-primary);
+    color: var(--white);
+    padding: var(--spacing-lg);
+    border-radius: var(--radius-lg);
+    text-align: center;
+    box-shadow: var(--shadow-md);
+    transition: all var(--transition-normal);
+}
+
+.stat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-xl);
+}
+
+.stat-value {
+    font-size: var(--font-size-3xl);
+    font-weight: 700;
+    margin-bottom: var(--spacing-xs);
+}
+
+.stat-label {
+    font-size: var(--font-size-sm);
+    opacity: 0.9;
+}
+
+/* ===== قسم حول المشروع ===== */
+#about {
+    padding: var(--spacing-2xl) 0;
+}
+
+.about-content {
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.about-content h2 {
+    font-size: var(--font-size-4xl);
+    font-weight: 700;
+    color: var(--text-color);
+    margin-bottom: var(--spacing-xl);
+}
+
+.about-content p {
+    font-size: var(--font-size-lg);
+    color: var(--medium-gray);
+    line-height: 1.8;
+    margin-bottom: var(--spacing-lg);
+}
+
+/* ===== الاستجابة للأجهزة المحمولة ===== */
+@media (max-width: 768px) {
+    .nav-container {
+        padding: 0 var(--spacing-md);
+        flex-direction: column;
+        gap: var(--spacing-md);
+        height: auto;
+        padding-top: var(--spacing-md);
+        padding-bottom: var(--spacing-md);
+    }
+    
+    .nav-menu {
+        display: flex;
+        gap: var(--spacing-md);
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    
+    .hero-title {
+        font-size: var(--font-size-3xl);
+    }
+    
+    .hero-features {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .algorithms-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+    
+    .results-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .gantt-controls {
+        justify-content: center;
+    }
+    
+    .action-buttons {
+        flex-direction: column;
+    }
+    
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .gantt-time-unit, .gantt-time-label {
+        min-width: 40px;
+    }
+    
+    .gantt-process-label {
+        width: 80px;
+        font-size: var(--font-size-xs);
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 0 var(--spacing-md);
+    }
+    
+    .hero-title {
+        font-size: var(--font-size-2xl);
+    }
+    
+    .section-title {
+        font-size: var(--font-size-2xl);
+    }
+    
+    .config-card, .steps-container, .gantt-section, .results-table-section, .statistics {
+        padding: var(--spacing-lg);
+    }
+    
+    .section {
+        padding-top: 120px;
+    }
+}
+
+/* ===== تحسينات إضافية ===== */
+.fade-in {
+    animation: fadeIn 0.6s ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.slide-up {
+    animation: slideUp 0.4s ease-out;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===== تحسينات التمرير ===== */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--light-gray);
+    border-radius: var(--radius-sm);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--primary-color);
+    border-radius: var(--radius-sm);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--highlight-color);
+}
+
+/* ===== تحسينات الطباعة ===== */
+@media print {
+    .navbar, .loading-screen, .gantt-controls, .action-buttons, .results-actions {
+        display: none !important;
+    }
+    
+    .section {
+        display: block !important;
+        page-break-inside: avoid;
+    }
+    
+    .gantt-section, .results-table-section, .statistics {
+        page-break-inside: avoid;
+    }
+}
+
+/* ===== تحسينات إضافية للتفاعل ===== */
+.algorithm-option.selected {
+    border: 2px solid var(--highlight-color);
+    box-shadow: 0 0 12px rgba(171, 71, 188, 0.4);
+    transition: 0.3s ease;
+}
+
+.input-section {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(8px);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* ===== تحسينات الأزرار ===== */
+button:hover {
+    transform: scale(1.05);
+    background-color: var(--primary-color);
+    color: white;
+    transition: all 0.3s ease;
+}
+
+/* ===== تحسينات إضافية للجانت ===== */
+.gantt-process-bar.running {
+    background: var(--running-process-color) !important;
+    animation: pulse-running 1.5s infinite;
+}
+
+.gantt-process-bar.waiting {
+    background: var(--waiting-process-color) !important;
+    color: var(--text-color) !important;
+}
+
+@keyframes pulse-running {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+}
+
+/* ===== تحسينات النصوص ===== */
+.process-name {
+    font-weight: 600;
+    color: var(--text-color);
+}
+
+.time-value {
+    font-weight: 700;
+    color: var(--primary-color);
+}
+
+/* ===== تحسينات الحالة ===== */
+.status-running {
+    color: var(--running-process-color);
+    font-weight: 600;
+}
+
+.status-waiting {
+    color: var(--warning-color);
+    font-weight: 600;
+}
+
+.status-completed {
+    color: var(--medium-gray);
+    font-weight: 600;
+}
+
+
+
+/* ===== تحسينات إضافية للجانت تشارت ===== */
+.gantt-enhanced {
+    position: relative;
+    background: var(--white);
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    box-shadow: var(--shadow-lg);
+}
+
+.gantt-header {
+    background: var(--gradient-primary);
+    color: var(--white);
+    padding: var(--spacing-lg);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.gantt-title {
+    font-size: var(--font-size-xl);
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+}
+
+.gantt-controls-enhanced {
+    display: flex;
+    gap: var(--spacing-sm);
+    flex-wrap: wrap;
+}
+
+.gantt-control-enhanced {
+    padding: var(--spacing-xs) var(--spacing-sm);
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    border-radius: var(--radius-sm);
+    color: var(--white);
+    font-size: var(--font-size-xs);
+    cursor: pointer;
+    transition: all var(--transition-normal);
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+}
+
+.gantt-control-enhanced:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: scale(1.05);
+}
+
+.gantt-body {
+    padding: var(--spacing-lg);
+    background: var(--background-color);
+}
+
+.gantt-timeline-enhanced {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-lg);
+}
+
+.gantt-y-axis {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+}
+
+.gantt-y-label {
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--white);
+    border-radius: var(--radius-md);
+    font-weight: 600;
+    color: var(--text-color);
+    box-shadow: var(--shadow-sm);
+    border: 2px solid var(--primary-color);
+}
+
+.gantt-x-axis {
+    display: flex;
+    border-bottom: 2px solid var(--primary-color);
+    background: var(--white);
+    border-radius: var(--radius-md) var(--radius-md) 0 0;
+    overflow-x: auto;
+}
+
+.gantt-x-label {
+    min-width: 60px;
+    padding: var(--spacing-sm);
+    text-align: center;
+    font-weight: 600;
+    color: var(--primary-color);
+    border-right: 1px solid var(--light-gray);
+    background: var(--white);
+    position: sticky;
+    top: 0;
+    z-index: 5;
+}
+
+.gantt-chart-enhanced {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: var(--spacing-md);
+    background: var(--white);
+    border-radius: 0 0 var(--radius-md) var(--radius-md);
+    overflow: hidden;
+}
+
+.gantt-processes {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+}
+
+.gantt-process-enhanced {
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--background-color);
+    border-radius: var(--radius-md);
+    font-weight: 600;
+    color: var(--text-color);
+    border: 2px solid transparent;
+    transition: all var(--transition-normal);
+}
+
+.gantt-process-enhanced:hover {
+    border-color: var(--primary-color);
+    transform: scale(1.02);
+}
+
+.gantt-bars {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    overflow-x: auto;
+    padding: var(--spacing-xs);
+}
+
+.gantt-bar-row {
+    height: 60px;
+    position: relative;
+    background: var(--background-color);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+}
+
+.gantt-bar-enhanced {
+    position: absolute;
+    height: 50px;
+    top: 5px;
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--white);
+    font-weight: 600;
+    font-size: var(--font-size-sm);
+    cursor: pointer;
+    transition: all var(--transition-normal);
+    box-shadow: var(--shadow-sm);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    overflow: hidden;
+}
+
+.gantt-bar-enhanced::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+    transition: left 0.6s ease;
+}
+
+.gantt-bar-enhanced:hover::before {
+    left: 100%;
+}
+
+.gantt-bar-enhanced:hover {
+    transform: scale(1.05);
+    z-index: 10;
+    box-shadow: var(--shadow-lg);
+}
+
+.gantt-time-grid {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    pointer-events: none;
+}
+
+.gantt-time-line {
+    width: 60px;
+    border-right: 1px solid var(--light-gray);
+    opacity: 0.5;
+}
+
+/* ===== أرقام الوقت المحسنة ===== */
+.gantt-time-numbers {
+    display: flex;
+    margin-top: var(--spacing-md);
+    padding: var(--spacing-sm);
+    background: var(--white);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+    overflow-x: auto;
+}
+
+.gantt-time-number {
+    min-width: 60px;
+    text-align: center;
+    font-weight: 600;
+    color: var(--primary-color);
+    font-size: var(--font-size-sm);
+    padding: var(--spacing-xs);
+    border-radius: var(--radius-sm);
+    transition: all var(--transition-normal);
+}
+
+.gantt-time-number:hover {
+    background: var(--primary-color);
+    color: var(--white);
+    transform: scale(1.1);
+}
+
+.gantt-time-number.current {
+    background: var(--highlight-color);
+    color: var(--white);
+    animation: pulse-time 1s infinite;
+}
+
+@keyframes pulse-time {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+}
+
+/* ===== مؤشر التقدم ===== */
+.gantt-progress {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 3px;
+    height: 100%;
+    background: var(--error-color);
+    z-index: 20;
+    transition: left var(--transition-slow);
+    box-shadow: 0 0 10px var(--error-color);
+}
+
+.gantt-progress::before {
+    content: '';
+    position: absolute;
+    top: -5px;
+    left: -5px;
+    width: 13px;
+    height: 13px;
+    background: var(--error-color);
+    border-radius: 50%;
+    box-shadow: 0 0 15px var(--error-color);
+}
+
+/* ===== إحصائيات الجانت ===== */
+.gantt-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: var(--spacing-md);
+    margin-top: var(--spacing-lg);
+    padding: var(--spacing-lg);
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+}
+
+.gantt-stat {
+    text-align: center;
+    padding: var(--spacing-md);
+    background: var(--background-color);
+    border-radius: var(--radius-md);
+    border: 2px solid transparent;
+    transition: all var(--transition-normal);
+}
+
+.gantt-stat:hover {
+    border-color: var(--primary-color);
+    transform: translateY(-2px);
+}
+
+.gantt-stat-value {
+    font-size: var(--font-size-2xl);
+    font-weight: 700;
+    color: var(--primary-color);
+    margin-bottom: var(--spacing-xs);
+}
+
+.gantt-stat-label {
+    font-size: var(--font-size-sm);
+    color: var(--medium-gray);
+    font-weight: 500;
+}
+
+/* ===== أزرار تغيير الألوان المحسنة ===== */
+.color-palette-selector {
+    background: var(--white);
+    padding: var(--spacing-lg);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-md);
+    margin-bottom: var(--spacing-xl);
+}
+
+.color-palette-title {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    font-size: var(--font-size-lg);
+    font-weight: 700;
+    color: var(--text-color);
+    margin-bottom: var(--spacing-lg);
+}
+
+.color-palettes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: var(--spacing-md);
+}
+
+.color-palette {
+    padding: var(--spacing-md);
+    border: 2px solid var(--light-gray);
+    border-radius: var(--radius-lg);
+    cursor: pointer;
+    transition: all var(--transition-normal);
+    background: var(--background-color);
+}
+
+.color-palette:hover {
+    border-color: var(--primary-color);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.color-palette.active {
+    border-color: var(--highlight-color);
+    background: var(--highlight-color);
+    color: var(--white);
+    box-shadow: 0 0 15px rgba(171, 71, 188, 0.3);
+}
+
+.color-palette-name {
+    font-weight: 600;
+    margin-bottom: var(--spacing-sm);
+    text-align: center;
+}
+
+.color-palette-preview {
+    display: flex;
+    gap: var(--spacing-xs);
+    justify-content: center;
+    margin-bottom: var(--spacing-sm);
+}
+
+.color-palette-dot {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 2px solid var(--white);
+    box-shadow: var(--shadow-sm);
+    transition: transform var(--transition-normal);
+}
+
+.color-palette:hover .color-palette-dot {
+    transform: scale(1.2);
+}
+
+.color-palette-description {
+    font-size: var(--font-size-xs);
+    text-align: center;
+    opacity: 0.8;
+}
+
+/* ===== تحسينات الاستجابة المتقدمة ===== */
+@media (max-width: 1024px) {
+    .gantt-timeline-enhanced {
+        grid-template-columns: 100px 1fr;
+    }
+    
+    .gantt-chart-enhanced {
+        grid-template-columns: 100px 1fr;
+    }
+    
+    .gantt-y-label, .gantt-process-enhanced {
+        font-size: var(--font-size-sm);
+    }
+    
+    .color-palettes {
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .gantt-timeline-enhanced {
+        grid-template-columns: 80px 1fr;
+    }
+    
+    .gantt-chart-enhanced {
+        grid-template-columns: 80px 1fr;
+    }
+    
+    .gantt-controls-enhanced {
+        justify-content: center;
+    }
+    
+    .gantt-header {
+        flex-direction: column;
+        gap: var(--spacing-md);
+        text-align: center;
+    }
+    
+    .gantt-stats {
+        grid-template-columns: 1fr 1fr;
+    }
+    
+    .color-palettes {
+        grid-template-columns: 1fr;
+    }
+    
+    .gantt-time-number {
+        min-width: 40px;
+        font-size: var(--font-size-xs);
+    }
+    
+    .gantt-x-label {
+        min-width: 40px;
+        font-size: var(--font-size-xs);
+    }
+}
+
+@media (max-width: 480px) {
+    .gantt-timeline-enhanced {
+        grid-template-columns: 60px 1fr;
+    }
+    
+    .gantt-chart-enhanced {
+        grid-template-columns: 60px 1fr;
+    }
+    
+    .gantt-y-label, .gantt-process-enhanced {
+        font-size: var(--font-size-xs);
+        height: 50px;
+    }
+    
+    .gantt-bar-row {
+        height: 50px;
+    }
+    
+    .gantt-bar-enhanced {
+        height: 40px;
+        font-size: var(--font-size-xs);
+    }
+    
+    .gantt-stats {
+        grid-template-columns: 1fr;
+    }
+    
+    .gantt-body {
+        padding: var(--spacing-md);
+    }
+    
+    .color-palette-selector {
+        padding: var(--spacing-md);
+    }
+}
+
+/* ===== تحسينات الطباعة ===== */
+@media print {
+    .gantt-controls, .gantt-controls-enhanced, .color-palette-selector {
+        display: none !important;
+    }
+    
+    .gantt-chart, .gantt-chart-enhanced {
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+    
+    .gantt-bar-enhanced {
+        box-shadow: none !important;
+        border: 1px solid #000 !important;
+    }
+    
+    .gantt-time-number {
+        color: #000 !important;
+    }
+}
+
+/* ===== تحسينات الوصولية ===== */
+.gantt-bar-enhanced:focus {
+    outline: 3px solid var(--primary-color);
+    outline-offset: 2px;
+}
+
+.color-palette:focus {
+    outline: 3px solid var(--primary-color);
+    outline-offset: 2px;
+}
+
+.gantt-control-enhanced:focus {
+    outline: 2px solid var(--white);
+    outline-offset: 2px;
+}
+
+/* ===== تحسينات الأداء ===== */
+.gantt-container {
+    will-change: transform;
+    transform: translateZ(0);
+}
+
+.gantt-bar-enhanced {
+    will-change: transform;
+    transform: translateZ(0);
+}
+
+/* ===== تأثيرات خاصة ===== */
+.gantt-sparkle {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: var(--white);
+    border-radius: 50%;
+    animation: sparkle 2s infinite;
+    pointer-events: none;
+}
+
+@keyframes sparkle {
+    0%, 100% {
+        opacity: 0;
+        transform: scale(0);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.gantt-completion-effect {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.6), transparent);
+    animation: completion-sweep 1s ease-out;
+    pointer-events: none;
+}
+
+@keyframes completion-sweep {
+    0% {
+        transform: translateX(-100%);
+    }
+    100% {
+        transform: translateX(100%);
+    }
+}
+
+/* ===== تحسينات التفاعل ===== */
+.gantt-interactive {
+    cursor: pointer;
+    user-select: none;
+}
+
+.gantt-draggable {
+    cursor: grab;
+}
+
+.gantt-draggable:active {
+    cursor: grabbing;
+}
+
+.gantt-resizable {
+    cursor: ew-resize;
+}
+
+/* ===== مؤشرات الحالة ===== */
+.process-status {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    padding: var(--spacing-xs) var(--spacing-sm);
+    border-radius: var(--radius-sm);
+    font-size: var(--font-size-xs);
+    font-weight: 600;
+}
+
+.process-status.running {
+    background: var(--running-process-color);
+    color: var(--white);
+}
+
+.process-status.waiting {
+    background: var(--waiting-process-color);
+    color: var(--text-color);
+}
+
+.process-status.completed {
+    background: var(--medium-gray);
+    color: var(--white);
+}
+
+.process-status-icon {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: currentColor;
+    animation: status-pulse 1.5s infinite;
+}
+
+@keyframes status-pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
